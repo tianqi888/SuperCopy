@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SuperCopy</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>SuperCopy</h1>
+            <div id="status-indicator" class="status offline"></div>
+        </header>
+
+        <main>
+            <!-- From PC Section -->
+            <div class="card glass">
+                <h2>来自电脑的剪贴板</h2>
+                <div class="content-wrapper">
+                    <div class="content-display" id="pc-content">
+                        <span class="placeholder">等待同步...</span>
+                    </div>
+                </div>
+
+                <div class="tools-bar">
+                    <button id="btn-remove-empty" class="btn secondary small ripple">
+                        <span class="icon">✂️</span> 去除空行
+                    </button>
+                    <!-- Future tools can go here -->
+                </div>
+
+                <div class="action-bar">
+                    <button id="btn-copy" class="btn primary ripple large">
+                        <span class="icon">📋</span> 复制到手机
+                    </button>
+                </div>
+            </div>
+
+            <!-- To PC Section -->
+            <div class="card glass">
+                <h2>发送到电脑</h2>
+                <textarea id="mobile-input" placeholder="在此粘贴或输入..."></textarea>
+                <div class="action-bar">
+                    <button id="btn-send" class="btn secondary ripple large">
+                        <span class="icon">💻</span> 发送
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="card glass history-container">
+                <div class="header-action">
+                    <h2>历史记录</h2>
+                    <button id="btn-clear-history" class="btn-icon ripple" title="清空历史">
+                        🗑️
+                    </button>
+                </div>
+                <div id="history-list" class="history-list">
+                    <!-- History items will be injected here -->
+                    <div class="empty-history">暂无记录</div>
+                </div>
+            </div>
+
+            <!-- Usage Guide -->
+            <div class="card glass usage-guide" style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
+                <h3>📖 使用说明</h3>
+                <ul style="padding-left: 20px; line-height: 1.6;">
+                    <li><strong>文字同步</strong>：电脑复制文字，手机自动显示。点击大按钮复制。</li>
+                    <li><strong>图片同步</strong>：电脑截图或复制图片，手机显示预览。点击大按钮下载图片(或长按保存)。</li>
+                    <li><strong>发送到电脑</strong>：在下方输入框粘贴或输入文字，点击“发送”，电脑剪贴板自动更新。</li>
+                    <li><strong>去除空行</strong>：点击 ✂️ 按钮可自动优化杂乱的文本格式。</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            SuperCopy &copy; 2026 | 同一局域网剪贴板同步工具
+        </footer>
+    </div>
+
+    <div id="toast" class="toast hidden">已复制!</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

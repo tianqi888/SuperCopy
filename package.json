@@ -1,0 +1,28 @@
+{
+  "name": "supercopy",
+  "version": "1.0.0",
+  "description": "A lightweight LAN clipboard synchronization tool. | 一个轻量级的局域网剪贴板同步工具。",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "clipboard",
+    "sync",
+    "lan",
+    "productivity",
+    "nodejs",
+    "socket.io"
+  ],
+  "author": "SuperCopy Team",
+  "license": "MIT",
+  "dependencies": {
+    "clipboardy": "^3.0.0",
+    "express": "^5.2.1",
+    "ip": "^2.0.1",
+    "qrcode-terminal": "^0.12.0",
+    "socket.io": "^4.8.3"
+  }
+}
